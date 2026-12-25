@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GEI</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f4f4f4;padding-bottom:65px}
+header{background:#111;color:#ffcc00;padding:14px;display:flex;justify-content:space-between;font-size:28px;font-weight:900}
+#lang{background:#ffcc00;border:0;border-radius:20px;padding:8px 14px;font-weight:bold}
+.hero{background:#ffcc00;padding:24px 16px}.card{background:#fff;margin:12px;padding:16px;border-radius:12px}
+.btn{width:100%;background:#111;color:#ffcc00;border:0;padding:15px;border-radius:10px;font-weight:bold;margin-top:10px}
+.btn2{background:#ffcc00;color:#111}input{width:100%;padding:13px;margin:5px 0;border:1px solid #bbb;border-radius:8px;font-size:16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{background:none;border:0;color:#fff;padding:14px 1px;font-size:11px}nav button.on{color:#ffcc00;font-weight:bold}
+.sec{display:none}.sec.on{display:block}.warn{background:#fff8e1;border:1px solid #ffcc00;padding:12px;border-radius:10px}
+</style></head><body>
+<header><span id="logo">GEI</span><button id="lang" onclick="toggleLang()">EN</button></header>
+<section class="sec on" id="home"><div class="hero"><h1 id="a1"></h1><p id="a2"></p>
+<button class="btn" onclick="go('account')" id="a3"></button></div>
+<div class="card"><h3 id="a4"></h3><p id="a5"></p></div></section>
+<section class="sec" id="oda"><div class="card"><h2 id="b1"></h2><p id="odaTxt"></p></div></section>
+<section class="sec" id="drivers"><div class="card"><h2 id="c1"></h2><p id="c2"></p></div></section>
+<section class="sec" id="contact"><div class="card"><h2 id="d1"></h2><p>WhatsApp: <b>0637 294 016</b></p>
+<a href="https://wa.me/255637294016"><button class="btn btn2">WhatsApp</button></a></div></section>
+<section class="sec" id="account"><div class="card"><h2 id="e1"></h2><p id="active"></p>
+<input id="jina"><input id="simu"><input id="mkoa"><input id="eneo">
+<input id="plate"><input id="bike"><input id="rangi"><input id="exp2" type="number">
+<button class="btn btn2" onclick="save()" id="e2"></button><p id="saved"></p></div>
+<div class="card"><h2 id="f1"></h2><h3>TSh 15,000</h3>
+<div class="warn">HaloPesa: <b>0637 294 016</b></div>
+<input id="paynum"><input id="txn">
+<button class="btn" onclick="sendWA()" id="f2"></button></div>
+<div class="card"><h2 id="g1"></h2><input id="code" placeholder="GEI-XXXX">
+<button class="btn btn2" onclick="activate()" id="g2"></button><p id="msg"></p></div></section>
+<nav>
+<button class="on" onclick="go('home',this)" id="n1"></button>
+<button onclick="go('oda',this)" id="n2"></button>
+<button onclick="go('drivers',this)" id="n3"></button>
+<button onclick="go('contact',this)" id="n4"></button>
+<button onclick="go('account',this)" id="n5"></button></nav>
+<script>
+let L=localStorage.getItem('lang')||'sw';
+let T={sw:{a1:'Karibu GEI',a2:'Safari za bodaboda, kwa uhakika.',a3:'Jisajili kama dereva',a4:'Jinsi inavyofanya kazi',a5:'1. Jaza taarifa<br>2. Lipa TSh 15,000 HaloPesa<br>3. Tuma WhatsApp<br>4. Weka code, akaunti inafunguka siku 30',b1:'Oda za safari',c1:'Madereva',c2:'Madereva waliothibitishwa wataonekana hapa.',d1:'Mawasiliano',e1:'Taarifa za dereva',e2:'Hifadhi taarifa',f1:'Malipo',f2:'Nimelipa, tuma WhatsApp',g1:'Weka code yako',g2:'Amilisha akaunti',n1:'Nyumbani',n2:'Oda',n3:'Madereva',n4:'Mawasiliano',n5:'Akaunti',jina:'Jina kamili',simu:'Namba ya simu',mkoa:'Mkoa',eneo:'Eneo / Kituo',plate:'Namba ya pikipiki',bike:'Aina ya pikipiki',rangi:'Rangi',exp2:'Uzoefu (miaka)',paynum:'Namba uliyotumia kulipa',txn:'Namba ya muamala'},
+en:{a1:'Welcome to GEI',a2:'Motorbike rides you can trust.',a3:'Register as a rider',a4:'How it works',a5:'1. Fill in details<br>2. Pay TSh 15,000 HaloPesa<br>3. Send on WhatsApp<br>4. Enter code, account opens for 30 days',b1:'Ride orders',c1:'Riders',c2:'Verified riders will appear here.',d1:'Contact',e1:'Rider details',e2:'Save details',f1:'Payment',f2:'I have paid, send on WhatsApp',g1:'Enter your code',g2:'Activate account',n1:'Home',n2:'Orders',n3:'Riders',n4:'Contact',n5:'Account',jina:'Full name',simu:'Phone number',mkoa:'Region',eneo:'Area / Stage',plate:'Plate number',bike:'Bike type',rangi:'Colour',exp2:'Experience (years)',paynum:'Number you paid with',txn:'Transaction ID'}};
+function apply(){for(let k in T[L]){let e=document.getElementById(k);if(e.tagName=='INPUT')e.placeholder=T[L][k];else e.innerHTML=T[L][k]}document.getElementById('lang').innerText=L=='sw'?'EN':'SW';show()}
+function toggleLang(){L=L=='sw'?'en':'sw';localStorage.setItem('lang',L);apply()}
+function go(id,b){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));if(b)b.classList.add('on');scrollTo(0,0)}
+function v(i){return document.getElementById(i).value.trim()}
+function save(){let d={jina:v('jina'),simu:v('simu'),mkoa:v('mkoa'),eneo:v('eneo'),plate:v('plate'),bike:v('bike'),rangi:v('rangi'),exp:v('exp2')};localStorage.setItem('gei',JSON.stringify(d));document.getElementById('saved').innerText=L=='sw'?'Imehifadhiwa.':'Saved.';return d}
+function sendWA(){let d=save();location.href='https://wa.me/255637294016?text='+encodeURIComponent('GEI USAJILI\nJina: '+d.jina+'\nSimu: '+d.simu+'\nMkoa: '+d.mkoa+'\nEneo: '+d.eneo+'\nPikipiki: '+d.plate+' '+d.bike+' '+d.rangi+'\nUzoefu: '+d.exp+'\nMalipo: '+v('paynum')+'\nMuamala: '+v('txn'))}
+function makeCode(p){p=p.replace(/\D/g,'').slice(-9);let h=7;for(let i=0;i<p.length;i++)h=(h*31+p.charCodeAt(i)*17)%9000;return 'GEI-'+(1000+h)}
+function activate(){if(v('code').toUpperCase()===makeCode(save().simu)){localStorage.setItem('exp',Date.now()+30*864e5);show()}else document.getElementById('msg').innerText=L=='sw'?'Code si sahihi.':'Wrong code.'}
+function show(){let e=+localStorage.getItem('exp')||0,on=e>Date.now();document.getElementById('active').innerText=on?(L=='sw'?'Active mpaka ':'Active until ')+new Date(e).toLocaleDateString():'';document.getElementById('odaTxt').innerText=on?(L=='sw'?'Oda mpya zitaonekana hapa.':'New orders will appear here.'):(L=='sw'?'Akaunti bado haijaamilishwa.':'Account not activated yet.')}
+let taps=0;document.getElementById('logo').onclick=()=>{if(++taps>=5){taps=0;if(prompt('PIN')==='2468'){let p=prompt('Namba ya dereva');if(p)alert('Code: '+makeCode(p))}}};
+apply();
+</script></body></html>
