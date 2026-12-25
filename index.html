@@ -1,1 +1,68 @@
 
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEI - Safari za Bodaboda</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f4f4;color:#111;padding-bottom:75px}
+header{background:#111;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:28px;font-weight:900;color:#ffcc00;letter-spacing:2px}
+.logo small{display:block;font-size:11px;color:#fff;letter-spacing:0;font-weight:normal}
+.badge{background:#ffcc00;color:#111;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:13px}
+.hero{background:#ffcc00;padding:28px 18px}
+.hero h1{margin:0 0 8px;font-size:30px}
+.card{background:#fff;margin:14px;padding:16px;border-radius:12px;border:1px solid #ddd}
+.btn{display:block;width:100%;background:#111;color:#ffcc00;border:0;padding:15px;border-radius:10px;font-size:16px;font-weight:bold;margin-top:12px;text-align:center;text-decoration:none}
+.btn2{background:#ffcc00;color:#111}
+input,select{width:100%;padding:13px;margin:6px 0 12px;border:1px solid #bbb;border-radius:8px;font-size:16px}
+label{font-weight:bold;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex}
+nav button{flex:1;background:none;border:0;color:#fff;padding:12px 2px;font-size:12px}
+nav button.on{color:#ffcc00;font-weight:bold}
+.sec{display:none}.sec.on{display:block}
+.price{font-size:26px;font-weight:900}
+.ok{background:#e7f6e7;border:1px solid #2e7d32;padding:14px;border-radius:10px}
+.warn{background:#fff8e1;border:1px solid #ffcc00;padding:14px;border-radius:10px}
+</style></head><body>
+<header><div class="logo" id="logo">GEI<small>Safari za bodaboda, kwa uhakika</small></div><div class="badge" id="st">Haijaamilishwa</div></header>
+
+<section class="sec on" id="home">
+<div class="hero"><h1>Karibu GEI</h1><p>Unganisha abiria na madereva wa bodaboda waliothibitishwa.</p>
+<button class="btn" onclick="go('account')">Jisajili kama dereva</button></div>
+<div class="card"><h3>Jinsi inavyofanya kazi</h3><p>1. Jaza taarifa zako<br>2. Lipa TSh 15,000 kwa HaloPesa<br>3. Tuma taarifa WhatsApp<br>4. Pokea code yako, ingiza, akaunti inafunguka siku 30</p></div>
+</section>
+
+<section class="sec" id="oda"><div class="card"><h2>Oda za safari</h2><p id="odaTxt">Akaunti yako bado haijaamilishwa. Kamilisha usajili kwanza.</p></div></section>
+
+<section class="sec" id="drivers"><div class="card"><h2>Madereva</h2><p>Madereva waliothibitishwa na GEI wataonekana hapa.</p></div></section>
+
+<section class="sec" id="contact"><div class="card"><h2>Mawasiliano</h2><p>Simu / WhatsApp:<br><b>0637 294 016</b></p><a class="btn btn2" href="https://wa.me/255637294016">Tuma WhatsApp</a></div></section>
+
+<section class="sec" id="account">
+<div class="card" id="activeBox" style="display:none"><div class="ok"><h3>Akaunti ipo active</h3><p id="exp"></p></div></div>
+<div class="card"><h2>Taarifa za dereva</h2>
+<label>Jina kamili</label><input id="jina">
+<label>Namba ya simu</label><input id="simu" placeholder="07XXXXXXXX">
+<label>Mkoa</label><input id="mkoa">
+<label>Eneo / Kituo</label><input id="eneo">
+<label>Namba ya pikipiki</label><input id="plate" placeholder="T123 ABC">
+<label>Aina ya pikipiki</label><input id="bike" placeholder="Boxer">
+<label>Rangi</label><input id="rangi">
+<label>Uzoefu (miaka)</label><input id="exp2" type="number">
+<button class="btn btn2" onclick="save()">Hifadhi taarifa</button><p id="saved"></p></div>
+
+<div class="card"><h2>Malipo</h2><p class="price">TSh 15,000 <small>/ siku 30</small></p>
+<div class="warn">Tuma kwa <b>HaloPesa: 0637 294 016</b><br>Baada ya kulipa, bonyeza kitufe cha chini. Taarifa zako zitakuja WhatsApp, utapewa <b>code yako</b>.</div>
+<label>Namba uliyotumia kulipa</label><input id="paynum">
+<label>Namba ya muamala</label><input id="txn">
+<button class="btn" onclick="sendWA()">Nimelipa, tuma WhatsApp</button></div>
+
+<div class="card"><h2>Weka code yako</h2><p>Code unapewa na GEI baada ya malipo kuthibitishwa.</p>
+<label>Code</label><input id="code" placeholder="GEI-XXXX">
+<button class="btn btn2" onclick="activate()">Amilisha akaunti</button><p id="msg"></p></div>
+</section>
+
+<nav>
+<button class="on" onclick="go('home',this)">Nyumbani</button>
+<button onclick="go('
